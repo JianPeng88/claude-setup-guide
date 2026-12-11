@@ -1,0 +1,46 @@
+# 仅为自有 VLESS + TCP + TLS + Vision 节点的最小示例。
+# 不能直接连接。AI 必须替换参数、结合原配置合并、使用实际核心校验后才应用。
+# 不包含所有地区/应用规则；保留用户原有有效规则，不用此示例覆盖完整配置。
+mixed-port: 7897
+allow-lan: false
+bind-address: 127.0.0.1
+mode: rule
+log-level: warning
+proxies:
+  - name: personal-node
+    type: vless
+    server: node.example.com
+    port: 443
+    uuid: __SERVER_UUID__
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: node.example.com
+    client-fingerprint: chrome
+    skip-cert-verify: false
+proxy-groups:
+  - name: personal-egress
+    type: select
+    proxies:
+      - personal-node
+rules:
+  - DOMAIN-SUFFIX,localhost,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,claude.ai,personal-egress
+  - DOMAIN-SUFFIX,claude.com,personal-egress
+  - DOMAIN-SUFFIX,anthropic.com,personal-egress
+  - DOMAIN-SUFFIX,claudeusercontent.com,personal-egress
+  - DOMAIN-SUFFIX,qq.com,DIRECT
+  - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+  - DOMAIN-SUFFIX,feishu.cn,DIRECT
+  - DOMAIN-SUFFIX,bilibili.com,DIRECT
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - MATCH,personal-egress
