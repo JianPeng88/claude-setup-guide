@@ -8,6 +8,14 @@
 
 内置完整 VPS 路线：选购 → 域名/DNS → SSH → 服务器体检与安装 → 证书/续期 → Clash → 网络验收。无需另装 `vps-node-from-zero`；本包独立编写，没有捆绑第三方原始 Skill。实际自动操作能力取决于宿主提供的终端、联网和浏览器工具。
 
+## 已经搭好网络，要接着用
+
+把这句发到上次操作的 Codex 聊天里。
+
+> 读取原进度，沿用已验通的节点端口和证书，只接着做未验收项。先处理已暴露的凭据，再实测浏览器页面，列出下次正常重启及证书续期的安排。按现有授权连续执行，必须本人处理时告诉我具体点哪里。
+
+原聊天里已经确认过的付款、SSH 密钥和 DNS 验证可直接续接。版本更新只涉及安装包，已经可用的节点可以直接收尾。
+
 ## 给朋友用 Codex，安装并按同款继续
 
 **分享者用的是 [丽萨主机美国洛杉矶 9929 一期双 ISP 精简版](https://lisahost.com/cart.php?gid=12)，商品编号 65，月付。** 2026-12-14 核对的公开标价为 68 元，官网标为限时特价。月预算上限为 60 元时，Codex 会算出差额并暂停购机，继续其他准备。本人没有改选时，保留同款目标。已有域名先复用，原方案用阿里云 DNS。
@@ -16,7 +24,7 @@
 
 ```text
 从 https://github.com/JianPeng88/claude-setup-guide 安装或备份更新 skills/claude-setup-guide
-到本机 Codex 的用户级目录。核对 v1.1.0 或更新版，直接读取安装后的 SKILL.md 和原进度，
+到本机 Codex 的用户级目录。核对 v1.1.1 或更新版，直接读取安装后的 SKILL.md 和原进度，
 按分享者同款继续搭建自己的网络，暂不登录 Claude。先查已有条件和是否已购。
 只核对丽萨主机美国洛杉矶 9929 一期精简版（pid=65），月付，优先使用我已有的域名。
 沿用我之前给的预算。若超预算、缺货或条件不明，暂停购买，不换套餐。
@@ -38,7 +46,7 @@ skills/claude-setup-guide 这份 Skill。
 如果已有同名版本，先备份再更新。安装后告诉我如何启动。
 ```
 
-确认入口为 **1.1.0 或更新版**，需要开始时发给 Codex。
+确认入口为 **1.1.1 或更新版**，需要开始时发给 Codex。
 
 ```text
 使用 $claude-setup-guide，读取我的进度并检查当前工具能力。
@@ -102,4 +110,4 @@ python install.py --target-root "$env:USERPROFILE\.workbuddy-ai\skills" --update
 - 本包没有私人节点、邮箱、密码、证件、API 密钥或浏览器数据，也没有复制第三方教程全文。
 - 本包的安装和验证不包含真实购买、申请账号或上传证件。付款前核实当前价格、周期、账号和地区条件。
 
-版本 `1.1.0`，更新于 2026-12-14。[选购流程](skills/claude-setup-guide/references/02-server.md)说明了核价工具的用途和限制。其他依据见 [来源记录](skills/claude-setup-guide/references/sources.md)。
+版本 `1.1.1`，更新于 2026-12-15。[选购流程](skills/claude-setup-guide/references/02-server.md)说明了核价工具的用途和限制。其他依据见 [来源记录](skills/claude-setup-guide/references/sources.md)。

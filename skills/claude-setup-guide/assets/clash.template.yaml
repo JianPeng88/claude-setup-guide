@@ -1,5 +1,5 @@
 # 分享者的电脑分流方式。由 Codex 生成单独的私有配置，禁止直接导入此模板。
-# 替换两处 node.example.com 和 __SERVER_UUID__，选空闲端口，确认 GeoSite/GeoIP 数据可用。
+# 替换两处 node.example.com 和 __SERVER_UUID__，本机 mixed-port 选可用端口，服务端 port 填进度中已验证的端口，确认 GeoSite/GeoIP 数据可用。
 # 保留原配置。先校验配置并通过显式代理测试，再接管系统代理。
 mixed-port: 7897
 allow-lan: false
@@ -31,7 +31,7 @@ proxies:
   - name: personal-node
     type: vless
     server: node.example.com
-    port: 443
+    port: 443  # 初次部署示例，生成配置时填实际服务端口
     uuid: __SERVER_UUID__
     network: tcp
     tls: true
