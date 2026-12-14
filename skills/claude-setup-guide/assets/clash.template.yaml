@@ -1,11 +1,32 @@
-# 仅为自有 VLESS + TCP + TLS + Vision 节点的最小示例。
-# 不能直接连接。AI 必须替换参数、结合原配置合并、使用实际核心校验后才应用。
-# 不包含所有地区/应用规则；保留用户原有有效规则，不用此示例覆盖完整配置。
+# 分享者的电脑分流方式。由 Codex 生成单独的私有配置，禁止直接导入此模板。
+# 替换两处 node.example.com 和 __SERVER_UUID__，选空闲端口，确认 GeoSite/GeoIP 数据可用。
+# 保留原配置。先校验配置并通过显式代理测试，再接管系统代理。
 mixed-port: 7897
 allow-lan: false
 bind-address: 127.0.0.1
 mode: rule
 log-level: warning
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "localhost"
+    - "*.local"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - "https://1.1.1.1/dns-query#personal-egress"
+    - "https://8.8.8.8/dns-query#personal-egress"
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  direct-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
 proxies:
   - name: personal-node
     type: vless
@@ -26,21 +47,70 @@ proxy-groups:
       - personal-node
 rules:
   - DOMAIN-SUFFIX,localhost,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
   - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,home.arpa,DIRECT
   - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
   - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
   - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
   - IP-CIDR6,::1/128,DIRECT,no-resolve
   - IP-CIDR6,fc00::/7,DIRECT,no-resolve
   - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,chatgpt.com,personal-egress
+  - DOMAIN-SUFFIX,openai.com,personal-egress
+  - DOMAIN-SUFFIX,oaistatic.com,personal-egress
+  - DOMAIN-SUFFIX,oaiusercontent.com,personal-egress
+  - DOMAIN-SUFFIX,auth0.com,personal-egress
   - DOMAIN-SUFFIX,claude.ai,personal-egress
   - DOMAIN-SUFFIX,claude.com,personal-egress
   - DOMAIN-SUFFIX,anthropic.com,personal-egress
   - DOMAIN-SUFFIX,claudeusercontent.com,personal-egress
-  - DOMAIN-SUFFIX,qq.com,DIRECT
-  - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+  - DOMAIN-SUFFIX,x.com,personal-egress
+  - DOMAIN-SUFFIX,twitter.com,personal-egress
+  - DOMAIN-SUFFIX,twimg.com,personal-egress
+  - DOMAIN-SUFFIX,t.co,personal-egress
+  - DOMAIN-SUFFIX,grok.com,personal-egress
+  - DOMAIN-SUFFIX,x.ai,personal-egress
+  - DOMAIN-SUFFIX,google.com,personal-egress
+  - DOMAIN-SUFFIX,googleapis.com,personal-egress
+  - DOMAIN-SUFFIX,gstatic.com,personal-egress
+  - DOMAIN-SUFFIX,googleusercontent.com,personal-egress
+  - DOMAIN-SUFFIX,github.com,personal-egress
+  - DOMAIN-SUFFIX,githubusercontent.com,personal-egress
+  - DOMAIN-SUFFIX,githubassets.com,personal-egress
   - DOMAIN-SUFFIX,feishu.cn,DIRECT
+  - DOMAIN-SUFFIX,feishucdn.com,DIRECT
+  - DOMAIN-SUFFIX,feishu.net,DIRECT
+  - DOMAIN-SUFFIX,qq.com,DIRECT
+  - DOMAIN-SUFFIX,qpic.cn,DIRECT
+  - DOMAIN-SUFFIX,qlogo.cn,DIRECT
+  - DOMAIN-SUFFIX,gtimg.com,DIRECT
+  - DOMAIN-SUFFIX,gtimg.cn,DIRECT
+  - DOMAIN-SUFFIX,wechatpay.com,DIRECT
+  - DOMAIN-SUFFIX,wechatpay.cn,DIRECT
+  - DOMAIN-SUFFIX,taobao.com,DIRECT
+  - DOMAIN-SUFFIX,tmall.com,DIRECT
+  - DOMAIN-SUFFIX,alipay.com,DIRECT
+  - DOMAIN-SUFFIX,alipayobjects.com,DIRECT
+  - DOMAIN-SUFFIX,alicdn.com,DIRECT
   - DOMAIN-SUFFIX,bilibili.com,DIRECT
-  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-SUFFIX,bilivideo.com,DIRECT
+  - DOMAIN-SUFFIX,biliapi.net,DIRECT
+  - DOMAIN-SUFFIX,hdslb.com,DIRECT
+  - DOMAIN-SUFFIX,douyin.com,DIRECT
+  - DOMAIN-SUFFIX,douyincdn.com,DIRECT
+  - DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+  - DOMAIN-SUFFIX,xhscdn.com,DIRECT
+  - DOMAIN-SUFFIX,netease.com,DIRECT
+  - DOMAIN-SUFFIX,163.com,DIRECT
+  - DOMAIN-SUFFIX,126.com,DIRECT
+  - DOMAIN-SUFFIX,music.126.net,DIRECT
+  - DOMAIN-SUFFIX,baidu.com,DIRECT
+  - DOMAIN-SUFFIX,bdstatic.com,DIRECT
+  - DOMAIN-SUFFIX,zhihu.com,DIRECT
+  - DOMAIN-SUFFIX,zhimg.com,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
   - MATCH,personal-egress

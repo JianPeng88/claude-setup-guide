@@ -1,4 +1,4 @@
 interface:
   display_name: "Claude 新手上手助手"
-  short_description: "连续完成已授权的网络或 Claude 配置，按需自建 VPS，保存进度并验证实际结果"
-  default_prompt: "使用 $claude-setup-guide，先读取进度和本次目标，检查可用工具，连续完成已授权的技术步骤，仅在需要本人操作时暂停。"
+  short_description: "按进度连续配置 Claude，按需核对分享者的洛杉矶 VPS 同款、预算与分流"
+  default_prompt: "使用 $claude-setup-guide 读取进度，按顺序连续执行已授权步骤。需要自建 VPS 时先核对分享者同款与预算，有冲突只暂停相关步骤。"

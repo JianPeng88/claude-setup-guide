@@ -8,7 +8,25 @@
 
 内置完整 VPS 路线：选购 → 域名/DNS → SSH → 服务器体检与安装 → 证书/续期 → Clash → 网络验收。无需另装 `vps-node-from-zero`；本包独立编写，没有捆绑第三方原始 Skill。实际自动操作能力取决于宿主提供的终端、联网和浏览器工具。
 
-## 最简单的安装办法
+## 给朋友用 Codex，安装并按同款继续
+
+**分享者用的是 [丽萨主机美国洛杉矶 9929 一期双 ISP 精简版](https://lisahost.com/cart.php?gid=12)，商品编号 65，月付。** 2026-12-14 核对的公开标价为 68 元，官网标为限时特价。月预算上限为 60 元时，Codex 会算出差额并暂停购机，继续其他准备。本人没有改选时，保留同款目标。已有域名先复用，原方案用阿里云 DNS。
+
+已决定先搭自己的 VPS，复制下面一段给 Codex 即可。旧版也用这段。
+
+```text
+从 https://github.com/JianPeng88/claude-setup-guide 安装或备份更新 skills/claude-setup-guide
+到本机 Codex 的用户级目录。核对 v1.1.0 或更新版，直接读取安装后的 SKILL.md 和原进度，
+按分享者同款继续搭建自己的网络，暂不登录 Claude。先查已有条件和是否已购。
+只核对丽萨主机美国洛杉矶 9929 一期精简版（pid=65），月付，优先使用我已有的域名。
+沿用我之前给的预算。若超预算、缺货或条件不明，暂停购买，不换套餐。
+保留原有网络、密钥和配置。按顺序连续完成已授权的技术步骤，每阶段核验，最后实测。
+确实需要本人决定、认证、付款或新增重要授权时再找我，不用逐项等我回复。
+```
+
+Codex 若还在使用旧版说明，直接从安装目录重读新入口和 VPS 模块。无法在本轮读取时，新开聊天说“用 $claude-setup-guide 继续分享者同款 VPS”。不需要迁移其他 AI 的安装目录，也不要求重建密钥。
+
+## 只安装，稍后再配置
 
 把下面整段发给 Codex：
 
@@ -20,7 +38,7 @@ skills/claude-setup-guide 这份 Skill。
 如果已有同名版本，先备份再更新。安装后告诉我如何启动。
 ```
 
-安装后确认加载的是 **1.0.1 或更新版**，新开一个聊天，发：
+确认入口为 **1.1.0 或更新版**，需要开始时发给 Codex。
 
 ```text
 使用 $claude-setup-guide，读取我的进度并检查当前工具能力。
@@ -31,7 +49,7 @@ skills/claude-setup-guide 这份 Skill。
 
 以后继续：`使用 $claude-setup-guide 继续上次进度，先复查当前状态。`
 
-**只想先搭 VPS：**在上面的请求里加上“本次只搭我自己的 VPS 网络，暂不登录 Claude。已有 QuickQ 保留作回退。先读取包内 VPS 购买模块和部署执行手册，技术操作由你执行。”预算尚未提供时 AI 会询问一次，并继续可独立完成的检查与查价；购买由本人决定。
+只想登录 Claude 且已有可用网络时，跳过 VPS 采购和部署。
 
 ## 下载后安装
 
@@ -61,16 +79,16 @@ python install.py --target-root "$env:USERPROFILE\.workbuddy-ai\skills" --update
 
 启动时说“读取已安装的 claude-setup-guide/SKILL.md，确认版本并按持续执行模式继续”。如果自然语言未触发读取，提供本机实际安装路径；不要宣称所有宿主都支持同一种 `$` 或 `/` 调用语法。安装目录正确也不等于宿主拥有浏览器或 SSH 权限，执行时需分别检查。
 
-## 1.0.0 用户如何更新
+## 旧版如何更新
 
-把仓库链接发给原来的 AI，要求“阅读新版 README，使用原 Skill 目录备份更新到 1.0.1 或更新版，保留已有进度。这次仅更新 Skill，不动网络、账号和服务器。更新后确认入口版本及 `references/02a-server-runbook.md` 存在”。在新的聊天里继续原进度，不需要重新购买或搭建。
+在 Codex 已有的 Skill 目录更新，目标目录按本机实际路径指定。更新后核对入口版本、`references/02-server.md` 和 `scripts/check_offer.py`。进度里的 AWS 东京、Porkbun 等旧建议不算本人决定。已购买的机器不自动退订，已有域名不重新买。只授权更新时到这里结束。
 
 ## 包含什么
 
 | 模块 | 作用 |
 |---|---|
 | 起步与进度 | 识别设备、已有配置、实际需求，决定从哪开始 |
-| 网络 | 独立 VPS 目标、购买比较、DNS/SSH/部署执行手册、TLS/续期、Clash 和可选 iPhone |
+| 网络 | 洛杉矶同款识别及月费检查、DNS/SSH/部署、TLS/续期、Clash 分流模板和可选 iPhone |
 | 旧配置 | 浏览器、桌面客户端、Claude Code、第三方 API 的限定范围检查与备份清理 |
 | 登录与验证 | 官方登录、浏览器错误、真实证件验证、申诉入口 |
 | 订阅 | 区分 Apple、Google Play 和网页账单；买礼品卡前检查条件 |
@@ -84,4 +102,4 @@ python install.py --target-root "$env:USERPROFILE\.workbuddy-ai\skills" --update
 - 本包没有私人节点、邮箱、密码、证件、API 密钥或浏览器数据，也没有复制第三方教程全文。
 - 本包的安装和验证不包含真实购买、申请账号或上传证件。付款前核实当前价格、周期、账号和地区条件。
 
-版本：`1.0.1`。更新日期：`2026-12-14`。修正网络单独目标、持续执行分工、VPS 部署细节和证据范围；来源与验证边界见 [sources.md](skills/claude-setup-guide/references/sources.md)。
+版本 `1.1.0`，更新于 2026-12-14。[选购流程](skills/claude-setup-guide/references/02-server.md)说明了核价工具的用途和限制。其他依据见 [来源记录](skills/claude-setup-guide/references/sources.md)。
