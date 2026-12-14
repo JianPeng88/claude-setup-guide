@@ -1,12 +1,12 @@
 # 来源、日期与验证边界
 
-整理日期：2026-12-11。版本：1.0.0。
+首次整理：2026-12-11。更新：2026-12-14。版本：1.0.1。
 
 ## 依据
 
 本包以使用者的 Windows＋iPhone 配置、登录、身份验证、Apple 订阅操作记录及排错经验为线索，独立编写成给 AI 的流程。使用者反馈已经成功使用约一个月；这不是独立长期测试报告。
 
-原参考文章介绍了 VPS、分流、设备检查、注册、身份验证、Apple 付款、Code 和验收。作者发布的网络 Skill 可见 [2004Aurora/zt-skill](https://github.com/2004Aurora/zt-skill)。本包未捆绑该 Skill、脚本或文章全文，不依赖朋友另装它。
+原参考文章介绍了 VPS、分流、设备检查、注册、身份验证、Apple 付款、Code 和验收。作者发布的网络 Skill 可见 [2004Aurora/zt-skill](https://github.com/2004Aurora/zt-skill)。本包未捆绑该 Skill、脚本或文章全文，不依赖朋友另装它。v1.0.1 根据实际使用反馈补充了独立编写的 VPS 执行手册、持续执行与工具分工、网络单独目标和进度字段；不是把另一台电脑的工具权限复制过来。
 
 ## 哪些经验不能扩大成保证
 
@@ -29,6 +29,8 @@
 - Claude Code：[安装](https://code.claude.com/docs/en/setup)、[认证](https://code.claude.com/docs/en/authentication)、[Skills](https://code.claude.com/docs/en/skills)。
 - Apple：[改区](https://support.apple.com/zh-cn/118283)、[礼品卡兑换](https://support.apple.com/zh-cn/118242)、[余额用途](https://support.apple.com/zh-cn/118245)、[付款方式](https://support.apple.com/zh-cn/111741)、[取消订阅](https://support.apple.com/zh-cn/118428)。
 - 网络：[Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases)、[Mihomo DNS](https://wiki.metacubex.one/en/config/dns/)、[Xray 文档](https://xtls.github.io/)、[Xray 官方安装器](https://github.com/XTLS/Xray-install)、[Let's Encrypt 验证方式](https://letsencrypt.org/docs/challenge-types/)。
+- 整合安装器：[mack-a/v2ray-agent](https://github.com/mack-a/v2ray-agent)。普通 TLS 方案与安装器入口在 2026-12-14 重新查阅；每次真实部署仍需审阅选定版本与运行结果。
+- 供应商检索入口：[丽萨主机](https://lisahost.com/)、[搬瓦工](https://bandwagonhost.com/)、[Spaceship 域名](https://www.spaceship.com/domains/)。2026-12-14 可打开官网，未作真实下单/退款测试；具体套餐及续费以当时商品和结算页核实。
 - Codex 安装位置参考：[OpenAI 官方 CLI 的 Skill 安装说明](https://developers.openai.com/api/reference/cli)。当前宿主已提供的 skills 根目录优先；本包兼容已存在的 `.codex/skills` 与新版 `.agents/skills`。
 
 ## 发布内容
